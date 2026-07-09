@@ -1,0 +1,670 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Asynchronous Programming in Rust - Quick Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-c2b4099e.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-37619ef6.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Quick Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="asynchronous-programming-in-rust"><a class="header" href="#asynchronous-programming-in-rust">Asynchronous Programming In Rust</a></h1>
+<h2 id="a-word"><a class="header" href="#a-word">A Word</a></h2>
+<p>This file focuses on the concepts behind asynchronous programming and how Rust implements them. It intentionally takes a high-level, runtime-agnostic approach, emphasizing the underlying ideas and design rather than the APIs of any particular async runtime.</p>
+<p>As a result, you’ll find relatively few concrete examples or runtime-specific code snippets here. I plan to write separate notes covering popular runtimes (such as Tokio), where I’ll focus on their APIs, practical usage, and implementation details. I’ll link those notes here once they’re available.</p>
+<h2 id="overview"><a class="header" href="#overview">Overview</a></h2>
+<p>Asynchronous programming is a programming model that allows a task to suspend execution while waiting for an operation to complete, allowing other tasks to make progress in the meantime. It is a language or library abstraction for expressing concurrency without requiring one operating system thread per task.</p>
+<p>Operating systems already provide another mechanism for concurrent execution: <strong>threads</strong>. Using multiple OS threads to execute tasks concurrently is known as multithreaded programming.</p>
+<p>Both asynchronous programming and multithreading enable concurrent execution, but they do so in different ways. Threads rely on the operating system scheduler to switch between threads, whereas asynchronous programming relies on tasks that voluntarily yield control at suspension points (such as <code>await</code>). Async code is often easier to scale to large numbers of waiting tasks, while threads are generally a better fit for CPU-bound work.</p>
+<h2 id="prerequisites"><a class="header" href="#prerequisites">Prerequisites</a></h2>
+<p>Here, I’ll give a brief explanation of a few important topics that are necessary for the rest of this file.</p>
+<h3 id="cpu-bound-operations"><a class="header" href="#cpu-bound-operations">CPU Bound Operations</a></h3>
+<p>A CPU-bound operation spends most of its time performing computations. Its execution speed is primarily limited by the processing power of the CPU rather than waiting for external resources. Because these tasks actively use the CPU, running multiple CPU-bound operations simultaneously often benefits from multiple CPU cores.</p>
+<p>Examples include compressing a file, rendering an image, encrypting data, performing mathematical calculations, etc.</p>
+<h3 id="io-bound-operations"><a class="header" href="#io-bound-operations">IO Bound Operations</a></h3>
+<p>An I/O-bound operation spends most of its time waiting for input or output rather than performing computations. During this waiting period, the CPU has very little work to do. Since the CPU is mostly idle while waiting, I/O-bound workloads benefit greatly from concurrent execution.</p>
+<p>examples include reading or writing files, sending or receiving network requests, querying a database, waiting for user input, etc.</p>
+<h3 id="blocking-calls"><a class="header" href="#blocking-calls">Blocking Calls</a></h3>
+<p>A blocking call prevents the current thread from doing anything else until the requested operation completes.</p>
+<p>For example, if a thread calls a blocking function to read a file, the operating system suspends that thread until the data becomes available. While blocked, the thread cannot execute other work.</p>
+<p>Blocking is simple to reason about, but can lead to poor resource utilization when many operations spend most of their time waiting.</p>
+<h3 id="non-blocking-calls"><a class="header" href="#non-blocking-calls">Non-Blocking Calls</a></h3>
+<p>A non-blocking call returns immediately instead of waiting for an operation to finish.
+If the requested work cannot be completed immediately, the call returns without waiting. The caller can continue executing other work and obtain the result once the operation completes.</p>
+<p>Asynchronous programming is largely built around non-blocking operations.</p>
+<h3 id="os-threads"><a class="header" href="#os-threads">OS Threads</a></h3>
+<p>An operating system thread (or kernel thread) is the unit of execution managed and scheduled by the operating system.
+Each thread has its own call stack, registers, and execution state. The operating system’s scheduler decides when to pause one thread and allow another to run, a process known as preemption.</p>
+<p>Threads make it possible for multiple tasks to execute concurrently, and on multi-core processors, some threads may execute in parallel.</p>
+<p>Because OS threads are relatively expensive to create and context-switch, many languages and runtimes provide their own lightweight execution units that are scheduled onto a smaller number of OS threads.</p>
+<h3 id="user-level-threads"><a class="header" href="#user-level-threads">User-Level Threads</a></h3>
+<p>A user-level thread is a lightweight unit of execution managed entirely by a language runtime or library instead of the operating system.</p>
+<p>Unlike OS threads, the operating system is unaware of user-level threads. Instead, the runtime schedules many user-level threads onto a smaller number of OS threads. This scheduling strategy is commonly called the M:N threading model, because M user-level threads are multiplexed onto N operating system threads.</p>
+<p>Because user-level threads are much cheaper to create and switch between than OS threads, applications can efficiently manage thousands or even millions of concurrent tasks.
+Examples include Go goroutines and Java virtual threads.</p>
+<h2 id="modeling-concurrency-over-os-threads"><a class="header" href="#modeling-concurrency-over-os-threads">Modeling Concurrency Over OS Threads</a></h2>
+<p>Operating system threads are a powerful abstraction for concurrent execution, but they are not without cost. Each thread requires its own call stack, is created and managed by the operating system, and must be scheduled by the kernel. While this overhead is perfectly acceptable for dozens or even hundreds of threads, it becomes increasingly expensive when an application needs to manage tens or hundreds of thousands of concurrent operations.</p>
+<p>This is particularly common in I/O-bound applications such as web servers, where most tasks spend the majority of their lifetime waiting for network or disk operations rather than actively using the CPU. Dedicating an entire operating system thread to every waiting task would waste both memory and scheduling resources.</p>
+<p>To address this, many languages and runtimes introduce their own lightweight units of execution that are managed in user space instead of by the operating system.</p>
+<h3 id="why-abstract-over-os-threads"><a class="header" href="#why-abstract-over-os-threads">Why Abstract Over OS Threads</a></h3>
+<p>Operating system threads remain the foundation of concurrent execution. Regardless of the programming language or runtime being used, code ultimately executes on one or more OS threads.</p>
+<p>The goal of higher-level concurrency abstractions is therefore not to replace OS threads, but to use them more efficiently. Instead of creating one OS thread for every concurrent task, a runtime can schedule many lightweight tasks onto a much smaller number of OS threads. This greatly reduces memory usage, lowers scheduling overhead, and allows applications to efficiently manage enormous numbers of concurrent operations.</p>
+<p>Different languages achieve this in different ways, but nearly all modern concurrency abstractions fall into one of two categories: stackful coroutines or stackless coroutines.</p>
+<h2 id="coroutines"><a class="header" href="#coroutines">Coroutines</a></h2>
+<p>In its simplest form, a coroutine is just a task that can stop and resume by yielding control to either its caller, another coroutine, or a scheduler.</p>
+<h2 id="stackful-coroutines"><a class="header" href="#stackful-coroutines">Stackful Coroutines</a></h2>
+<p>A stackful coroutine is a lightweight unit of execution that owns its own call stack, much like an operating system thread. Because each coroutine maintains an independent stack, it can suspend execution at almost any point in the call chain and later resume exactly where it left off.</p>
+<p>This makes stackful coroutines feel very similar to ordinary threads while remaining significantly cheaper to create and manage. Since they are scheduled by a language runtime rather than the operating system, thousands or even millions of them can exist simultaneously.</p>
+<h3 id="fibers"><a class="header" href="#fibers">Fibers</a></h3>
+<p>Fibers are one of the simplest forms of stackful coroutines. They are cooperatively scheduled, meaning a running fiber voluntarily yields execution rather than being preempted by the operating system. Because every fiber owns its own stack, switching between fibers preserves the complete execution state, including nested function calls and local variables.</p>
+<h3 id="green-threads"><a class="header" href="#green-threads">Green Threads</a></h3>
+<p>Green threads extend the same idea by providing a thread-like abstraction that is managed entirely by a language runtime instead of the operating system. Rather than manually switching between execution contexts, the runtime automatically schedules green threads, allowing programmers to write code that closely resembles traditional multithreaded programs while avoiding the cost of creating large numbers of OS threads.</p>
+<h3 id="mn-scheduling"><a class="header" href="#mn-scheduling">M:N Scheduling</a></h3>
+<p>Stackful coroutines are commonly scheduled using an M:N scheduling model, where M user-level threads are multiplexed onto N operating system threads.</p>
+<p>The runtime determines which coroutine should execute next, while the operating system schedules only the smaller pool of OS threads. This allows applications to support vast numbers of concurrent tasks without requiring an equally large number of operating system threads.</p>
+<h2 id="stackless-coroutines"><a class="header" href="#stackless-coroutines">Stackless Coroutines</a></h2>
+<p>Unlike stackful coroutines, stackless coroutines do not own an independent call stack. Instead, they suspend execution only at explicitly defined suspension points, such as an await or yield expression.</p>
+<p>Because they do not require a separate stack for every coroutine, they are substantially smaller and cheaper to create than stackful coroutines. As a result, applications can efficiently manage millions of stackless coroutines while using only a small number of operating system threads.</p>
+<p>Modern asynchronous programming languages commonly adopt this approach. Although the terminology varies between ecosystems, the underlying concept is largely the same. For example, Rust exposes stackless coroutines as Futures, JavaScript uses Promises together with async/await, and C# represents asynchronous operations with Tasks and so on.</p>
+<h3 id="state-machines"><a class="header" href="#state-machines">State Machines</a></h3>
+<p>A state machine in its simplest form is a data structure that has a predetermined set of states it can be in. In the case of stackless coroutines, each state represents a possible pause/resume point. We don’t store the state needed to pause/resume the task in a separate stack (like stackful coroutines do); We save it in a data structure instead.</p>
+<p>This has some advantages, the most prominent ones being they’re very efficient and flexible. The downside is that you’d never want to write these state machines by hand, so you need some kind of support from the compiler or some other mechanism.</p>
+<h4 id="compiler-generated-state-machines"><a class="header" href="#compiler-generated-state-machines">Compiler Generated State Machines</a></h4>
+<p>Rather than preserving an entire call stack, a stackless coroutine is transformed by the compiler into a state machine. This state machine stores only the information necessary to resume execution later, such as local variables and the point at which execution previously suspended.</p>
+<p>Each time the coroutine resumes, the state machine continues execution from the appropriate state until it either suspends again or completes. This transformation allows stackless coroutines to achieve their small memory footprint while still preserving the illusion that execution simply paused and later continued from the same location.</p>
+<h2 id="event-queueing"><a class="header" href="#event-queueing">Event Queueing</a></h2>
+<p>Since non-blocking operations complete at unpredictable times, the operating system needs a way to inform applications when they are ready to continue.</p>
+<p>Rather than forcing applications to repeatedly check whether every operation has completed (a technique known as busy polling) modern operating systems record completed or ready events in a queue. Applications simply wait for new events to appear, process them, and then continue executing.</p>
+<p>This event-driven model allows a single thread to efficiently manage thousands of simultaneous I/O operations without continuously wasting CPU time checking whether each one has finished.</p>
+<p>This naturally raises another question: how does the operating system notify applications that an asynchronous operation has become ready? The answer is event queues.</p>
+<h2 id="os-event-queues"><a class="header" href="#os-event-queues">OS Event Queues</a></h2>
+<p>Every major operating system provides a mechanism for monitoring large numbers of I/O operations simultaneously. Although their implementations differ, they all serve the same purpose; efficiently notifying applications when an operation can make progress.</p>
+<p>These mechanisms fall into two categories; readiness-based event queues and completion-based event queues.</p>
+<h3 id="readiness-based-event-queues"><a class="header" href="#readiness-based-event-queues">Readiness-Based Event Queues</a></h3>
+<p>A readiness-based event queue notifies an application that an operation can now proceed without blocking. The operating system does not perform the operation on the application’s behalf; instead, it simply reports that the underlying resource has become ready.</p>
+<p>For example, a network socket may become ready for reading because new data has arrived, or ready for writing because sufficient buffer space is available. Once notified, the application performs the actual read or write operation itself.</p>
+<p>This model is widely used on Unix-like operating systems.</p>
+<h4 id="kqueue-macos"><a class="header" href="#kqueue-macos"><code>kqueue</code> (macOS)</a></h4>
+<p><code>kqueue</code> is the readiness notification interface provided by macOS and other BSD-based operating systems. Applications register the resources they wish to monitor, and the kernel reports whenever one of those resources becomes ready for an operation.</p>
+<h4 id="epoll-linux"><a class="header" href="#epoll-linux"><code>epoll</code> (Linux)</a></h4>
+<p><code>epoll</code> is Linux’s readiness notification mechanism for efficiently monitoring large numbers of file descriptors. Rather than repeatedly checking every descriptor, applications wait for <code>epoll</code> to report which resources are ready, greatly improving scalability for network servers and other I/O-intensive applications.</p>
+<h3 id="completion-based-event-queues"><a class="header" href="#completion-based-event-queues">Completion-Based Event Queues</a></h3>
+<p>A completion-based event queue takes a different approach. Instead of notifying an application that an operation is ready to begin, it reports that the requested operation has already finished.</p>
+<p>In this model, the application submits an I/O request to the operating system, which performs the operation asynchronously. Once the work is complete, the operating system places a completion event into the queue, allowing the application to retrieve the result without performing the operation itself.</p>
+<p>This model eliminates the need for the application to retry or resume the I/O operation after receiving a notification, since the work has already been completed.</p>
+<h4 id="iocp-windows"><a class="header" href="#iocp-windows">IOCP (Windows)</a></h4>
+<p>I/O Completion Ports (IOCP) are Windows’ high-performance completion-based I/O mechanism. Applications submit asynchronous I/O requests to the operating system, which performs the operations in the background. As each operation completes, the kernel places a completion event into the completion port, allowing worker threads to efficiently process completed requests. This design enables Windows applications to scale to very large numbers of concurrent I/O operations while using only a relatively small pool of threads.</p>
+<h2 id="checkpoint"><a class="header" href="#checkpoint">Checkpoint</a></h2>
+<p>Hi there! From this point onward, the discussion becomes much more Rust-specific, so this is probably a good place to take a break.</p>
+<p>I’ve tried to introduce each concept in a natural order, but a few ideas won’t fully click until you’ve seen the whole picture—especially the role of a <strong>runtime</strong> and its <strong>executor</strong>.</p>
+<p>For now, just remember one important fact:
+Rust provides the language primitives for asynchronous programming, but it does <strong>not</strong> provide anything that actually runs asynchronous code.</p>
+<p>To execute async programs, you need an asynchronous <strong>runtime</strong>. One of the runtime’s primary components is the <strong>executor</strong>, whose job is to drive futures to completion by polling them and scheduling tasks.</p>
+<p>We’ll cover runtimes, executors, reactors, and wakers in detail near the end of this file. For now, it’s enough to think of the executor as the component responsible for making futures actually progress.</p>
+<h2 id="async-in-rust"><a class="header" href="#async-in-rust">Async In Rust</a></h2>
+<p>Rust implements asynchronous programming using stackless coroutines. Every <code>async</code> code block and <code>async fn</code> is transformed by the compiler into a state machine that implements the <code>Future</code> trait (more on this later).</p>
+<p>Unlike operating system threads, these state machines do not execute on their own. Instead, they represent asynchronous computations that can be suspended and later resumed by an <strong><em>executor</em></strong>. Each time a future is resumed, it makes progress until it either reaches another suspension point or completes.</p>
+<h3 id="async-blocks"><a class="header" href="#async-blocks"><code>async</code> Blocks</a></h3>
+<p>An <code>async</code> block creates a future from an arbitrary block of code.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let future = async {
+    println!("Hello");
+    42
+};
+<span class="boring">}</span></code></pre>
+<p>Like every future in Rust, <code>async</code> blocks are <strong>lazy</strong>. Creating it does not execute any of its code.
+Nothing inside the block runs until the future is polled, typically by awaiting it or by submitting it to an executor as part of a task.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let future = async {
+    println!("Running...");
+    42
+};
+
+println!("Created the future.");
+let value = future.await;
+println!("{value}");
+<span class="boring">}</span></code></pre>
+<p>Produces:</p>
+<pre><code>Created the future.
+Running...
+42
+</code></pre>
+<p>The body of an async block can contain <code>.await</code> expressions, local variables, loops, conditionals, and nearly any other Rust construct.</p>
+<p>Similar to futures returned by <code>async fn</code>, futures produced by <code>async</code> blocks can also be stored, passed to functions, composed with other futures, or spawned onto an executor.</p>
+<h3 id="async-move"><a class="header" href="#async-move"><code>async move</code></a></h3>
+<p>By default, an async block captures variables from its surrounding scope in much the same way that closures do. The compiler decides whether each variable should be borrowed or moved based on how it is used.</p>
+<p>Sometimes, however, the future must own everything it uses. This is achieved with an <code>async move</code> block.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s = String::from("Hello");
+
+let future = async move {
+    println!("{s}");
+};
+<span class="boring">}</span></code></pre>
+<p>Much like how it behaves with closures, the <code>move</code> keyword transfers ownership of captured values into the future itself. After <code>move</code>, the original scope can no longer use those values.</p>
+<p>Because the future now owns its captured data, it also becomes responsible for cleaning it up. If the future completes normally, or is cancelled by being dropped, all values moved into the future are dropped as part of the future’s own destruction.</p>
+<p>This ownership transfer is especially important when spawning tasks. Since a spawned task may continue executing long after the current scope has ended, it generally cannot borrow local variables. Instead, it must own any data it needs, making <code>async move</code> the common choice when spawning new tasks.</p>
+<h3 id="what-the-compiler-sees"><a class="header" href="#what-the-compiler-sees">What the Compiler Sees</a></h3>
+<p>Although <code>async</code> and <code>.await</code> look like language constructs, the compiler ultimately lowers them into ordinary Rust code.</p>
+<p>Consider the following function:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>async fn hello() -&gt; String {
+    String::from("Hello")
+}
+<span class="boring">}</span></code></pre>
+<p>Conceptually, the compiler transforms it into something similar to:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>fn hello() -&gt; impl Future&lt;Output = String&gt; {
+    async {
+        String::from("Hello")
+    }
+}
+<span class="boring">}</span></code></pre>
+<p>The exact generated type is an anonymous compiler-generated state machine, but from the programmer’s perspective it simply implements <code>Future&lt;Output = String&gt;</code>.</p>
+<p>This explains an important property of <code>async</code> functions:
+Calling an <code>async fn</code> does <strong>not</strong> execute its body.
+Instead, calling the function constructs and returns a future.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let future = hello(); // Nothing has run yet.
+<span class="boring">}</span></code></pre>
+<p>Execution begins only when that future is first polled, usually by awaiting it.
+The same principle applies to ordinary async blocks.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let future = async {
+    println!("Hello");
+};
+<span class="boring">}</span></code></pre>
+<p>Creating the block merely constructs another future. The code inside the block remains dormant until that future is polled.</p>
+<p>Since futures are lazy, they must eventually be driven by something else. In practice, this usually happens in one of two ways:</p>
+<ul>
+<li>Awaiting the future, causing it to become part of the current task.</li>
+<li>Spawning the future onto an executor, creating a new task that the runtime polls independently.</li>
+</ul>
+<p>Regardless of how the future is driven, the underlying mechanism is always the same: the executor repeatedly calls <code>poll()</code> until the future eventually returns <code>Poll::Ready</code>.</p>
+<h2 id="futures"><a class="header" href="#futures">Futures</a></h2>
+<p>A Future, as the name implies, represents an operation whose result will become available in the future.
+Unlike a function call, creating a future does not immediately begin executing it. A future is lazy, meaning it performs no work until it is repeatedly polled by an <strong><em>executor</em></strong>.</p>
+<p>Futures do not drive themselves. An executor polls them, and if a future returns Pending, it arranges to be woken when it can make further progress.</p>
+<p>Every future eventually reaches one of two states:</p>
+<ul>
+<li><code>Poll::Pending</code>: the future cannot make further progress right now.</li>
+<li><code>Poll::Ready(output)</code>: the future has completed and produced its output.</li>
+</ul>
+<p>This behavior is captured by the <code>Future</code> trait:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub trait Future {
+    type Output;
+
+    fn poll(
+        self: Pin&lt;&amp;mut Self&gt;,
+        cx: &amp;mut Context&lt;'_&gt;,
+    ) -&gt; Poll&lt;Self::Output&gt;;
+}
+<span class="boring">}</span></code></pre>
+<p>The <code>poll()</code> method takes two arguments:</p>
+<ul>
+<li><code>self: Pin&lt;&amp;mut Self&gt;</code> gives the future mutable access to its own state. The reason futures are wrapped in <code>Pin</code> is an important topic that we’ll cover later.</li>
+<li><code>cx: &amp;mut Context&lt;'_&gt;</code> provides the future with information about the current task. Most importantly, it gives the future access to a <code>Waker</code>, which it can use to notify the executor when it is ready to make more progress after returning <code>Poll::Pending</code>.</li>
+</ul>
+<p>Each call to <code>poll()</code> asks the future to make as much progress as possible without blocking the current thread. If it cannot continue, it returns <code>Poll::Pending</code>. Once the asynchronous operation has completed, it returns <code>Poll::Ready(output)</code>.</p>
+<h3 id="leaf-futures--non-leaf-futures"><a class="header" href="#leaf-futures--non-leaf-futures">Leaf Futures &amp; Non-Leaf Futures</a></h3>
+<p>Not all futures perform asynchronous work themselves. A leaf future is one that directly represents an asynchronous operation, such as waiting for a timer to expire or reading data from a socket. It interacts with the operating system or another asynchronous source and is ultimately responsible for determining when progress can be made.</p>
+<p>A non-leaf future is built by composing one or more other futures. Rather than performing asynchronous work directly, it polls its child futures and combines their results. Most futures produced by async functions are non-leaf futures, as they simply coordinate and await other asynchronous operations. When polled, a non-leaf future propagates the poll down the chain until it eventually reaches one or more leaf futures.</p>
+<p>A leaf future performs actual asynchronous work. It communicates directly with the operating system or an asynchronous runtime to initiate I/O operations.</p>
+<p>So essentially, Executors poll the root future, which in turn polls its child futures, and so on, until the chain reaches one or more leaf futures. The leaf futures are responsible for interacting with the underlying asynchronous resources, while each non-leaf future simply coordinates and delegates progress to the futures it contains.</p>
+<p>Because <code>async</code> functions return futures, awaiting a future requires the caller to become asynchronous as well. As a result, asynchrony propagates up the call chain. A leaf future performs the actual asynchronous work, while every caller that awaits it becomes a non-leaf future that composes and coordinates the operation.</p>
+<h3 id="self-referential-futures"><a class="header" href="#self-referential-futures">Self-Referential Futures</a></h3>
+<p>Rust compiles every <code>async fn</code> and <code>async</code> block into a state machine. Whenever execution reaches an <code>.await</code>, the state machine must preserve enough information to resume execution later. This includes local variables that remain in scope after the suspension point.</p>
+<p>Consider the following example:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>async fn example() {
+    let s = String::from("Hello");
+    let r = &amp;s;
+
+    some_async_operation().await;
+
+    println!("{r}");
+}
+<span class="boring">}</span></code></pre>
+<p>When the compiler transforms this function into a state machine, both <code>s</code> and <code>r</code> become fields of the generated future. Since <code>r</code> references <code>s</code>, <em>the future now contains a pointer to one of its own fields</em>.
+A future that contains references to its own data is called self-referential.</p>
+<p>Because async functions can become self-referential, the compiler and the <code>Future</code> API must support futures that cannot safely be moved after polling begins. As a result, <em>futures cannot generally be treated as values that may be freely moved in memory after execution begins</em>.</p>
+<h4 id="why-moving-them-is-dangerous"><a class="header" href="#why-moving-them-is-dangerous">Why Moving Them is Dangerous</a></h4>
+<p>Moving an ordinary Rust value is perfectly safe because ownership is transferred along with its contents.
+However, moving a self-referential future is different. Although the future’s fields move to a new memory location, any references stored inside the future still point to the old location. Those references immediately become invalid.</p>
+<p>To prevent this, once a future begins being polled, it must remain at a fixed memory address for the rest of its lifetime.
+This requirement explains why the Future trait defines <code>poll()</code> like this:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub trait Future {
+    type Output;
+
+    fn poll(
+        self: Pin&lt;&amp;mut Self&gt;, // Pin&lt;T&gt;:
+        cx: &amp;mut Context&lt;'_&gt;,
+    ) -&gt; Poll&lt;Self::Output&gt;;
+}
+<span class="boring">}</span></code></pre>
+<p>Instead of receiving a mutable reference (<code>&amp;mut Self</code>), <code>poll()</code> receives a pinned mutable reference (<code>Pin&lt;&amp;mut Self&gt;</code>), guaranteeing that the future will not be moved while it is being polled.</p>
+<h4 id="pint"><a class="header" href="#pint"><code>Pin&lt;T&gt;</code></a></h4>
+<p><code>Pin&lt;T&gt;</code> is a wrapper type that guarantees the value it contains will not be moved after it has been pinned. This allows self-referential futures to safely store references to their own fields across suspension points.</p>
+<p>Pinning is a language-level guarantee rather than a runtime feature. The executor does not keep track of object addresses or prevent futures from moving; instead, Rust’s type system ensures that once a future is pinned, safe Rust code cannot move it.</p>
+<p>For asynchronous programming, the most important consequence is that executors always poll futures through <code>Pin&lt;&amp;mut Self&gt;</code>, ensuring that any internal self-references remain valid throughout the future’s execution.</p>
+<h4 id="unpin"><a class="header" href="#unpin"><code>Unpin</code></a></h4>
+<p>Fortunately, not every type is self-referential. Most Rust types can be safely moved even after they have been pinned. Such types implement the <code>Unpin</code> auto trait; similar to <code>Send</code> and <code>Sync</code>.</p>
+<p>For <code>Unpin</code> types, <code>Pin&lt;T&gt;</code> imposes no additional restrictions—they can be treated much like ordinary mutable references. Pinning only has a meaningful effect for types that do <strong>not</strong> implement <code>Unpin</code>, such as many compiler-generated futures.</p>
+<p>In other words, <code>Pin&lt;T&gt;</code> is designed to support the small number of types that require a stable memory address, while <code>Unpin</code> allows the vast majority of Rust types to remain freely movable.</p>
+<p>Not every compiler-generated future is actually self-referential, but the <code>Future</code> trait has to accommodate those that are. That’s why <code>poll</code> always takes <code>Pin&lt;&amp;mut Self&gt;</code>, even though many futures end up being <code>Unpin</code>.</p>
+<h2 id="tasks"><a class="header" href="#tasks">Tasks</a></h2>
+<p>One of the most common sources of confusion in async Rust is the distinction between a future and a task.</p>
+<p>A future is simply a value that represents an asynchronous computation. By itself, it performs no work and remains idle until something polls it.</p>
+<p><em>A task is a future that has been submitted to an executor for execution</em>. The executor owns the task, polls its future, stores its state while it is suspended, and resumes it whenever it is able to make further progress.</p>
+<p>In other words, a future describes what work should be performed, while a task represents that work being actively managed by an asynchronous runtime.
+This distinction is important because executors schedule tasks, not bare futures.</p>
+<p>Every spawned task owns exactly one root future, although that future may itself contain many child futures created through await.</p>
+<h3 id="await-vs-spawn"><a class="header" href="#await-vs-spawn"><code>await</code> vs <code>spawn</code></a></h3>
+<p><code>await</code> is Rust’s mechanism whereas <code>spawn</code> is a helper function that’s usually exposed by async runtime crates like <code>tokio</code>.</p>
+<p>Both <code>await</code> and <code>spawn</code> are mechanisms for running asynchronous computations, but they do so in fundamentally different ways.</p>
+<p>Awaiting a future does not create a new task. Instead, the awaited future becomes part of the current task’s state machine. When execution reaches an <code>.await</code> that cannot make immediate progress, the current task is suspended until the awaited future can continue.</p>
+<p>Spawning is different. Rather than executing the future within the current task, the future is submitted to the executor as an entirely new task. The executor schedules it independently, allowing both the original task and the spawned task to make progress concurrently.</p>
+<p>In short, <code>await</code> composes asynchronous operations into a single task, whereas spawning creates an additional task that is scheduled independently.</p>
+<h3 id="joinhandle"><a class="header" href="#joinhandle"><code>JoinHandle</code></a></h3>
+<p>When a future is spawned as a new task, the runtime typically returns a <code>JoinHandle</code>. Similar to spawning a new thread.</p>
+<p>A <code>JoinHandle</code> represents the ability to observe the result of a spawned task. Awaiting the handle waits for the task to complete and retrieves its output.</p>
+<p>The handle does not execute the task or cause it to begin running. The task starts executing as soon as it is submitted to the executor; the handle only provides a way to synchronize with it later.</p>
+<h3 id="detached-tasks"><a class="header" href="#detached-tasks">Detached Tasks</a></h3>
+<p>A spawned task does not necessarily need to be awaited.</p>
+<p>If the <code>JoinHandle</code> is dropped without being awaited, the spawned task may continue executing independently. Such a task is commonly called a detached task.</p>
+<p>Detaching a task means giving up the ability to retrieve its result while allowing the runtime to continue scheduling it. The exact behavior depends on the runtime, but the concept remains the same: the task’s lifetime is no longer tied to the code that spawned it.</p>
+<pre class="playground"><code class="language-rust">use std::time::Duration;
+
+fn main() {
+    // trpl is a helper crate that re-exports
+    // functionality from the `futures` and `tokio` crates
+    trpl::block_on(async {
+        // This is a detached task because we ignore the `JoinHandle`
+        // returned by `spawn_task()`, giving up our ability to await
+        // or retrieve its result.
+        //
+        // In this example, the task does not finish because the runtime
+        // shuts down once the root task completes, dropping any remaining
+        // detached tasks.
+        trpl::spawn_task(async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await
+            }
+        });
+
+        for i in 1..5 {
+            println!("hi number {i} from the second task!");
+            trpl::sleep(Duration::from_millis(500)).await;
+        }
+    });
+}</code></pre>
+<h3 id="task-cancellation"><a class="header" href="#task-cancellation">Task Cancellation</a></h3>
+<p>A task is cancelled by dropping the future it owns.</p>
+<p>Recall that a future is just a value representing an asynchronous computation. As long as the future exists, the executor may continue polling it. Once the future is dropped, however, it can never be polled again, so the asynchronous operation permanently stops making progress.</p>
+<p>Unlike many asynchronous systems, Rust does not require a dedicated cancellation mechanism. Cancellation is simply a consequence of ownership and RAII. Dropping a future runs the destructors of all values it owns, immediately releasing resources such as file handles, network sockets, mutex guards, and heap allocations, just as they would be in synchronous code.</p>
+<p>Cancellation is also <strong>cooperative</strong>, not <strong>preemptive</strong>. An executor cannot interrupt a future while it is actively executing. Instead, a future can only be cancelled after it has yielded control back to the executor by returning <code>Poll::Pending</code>. Once polling begins, the future continues executing until it either reaches another suspension point or completes.</p>
+<pre class="playground"><code class="language-rust">use tokio::time::{sleep, Duration};
+
+async fn work() {
+    println!("Started");
+
+    sleep(Duration::from_secs(5)).await;
+
+    println!("Finished");
+}
+
+#[tokio::main]
+async fn main() {
+    let task = tokio::spawn(work());
+
+    sleep(Duration::from_secs(1)).await;
+
+    task.abort();
+}</code></pre>
+<p>In this example, the task is aborted while the future is suspended at <code>.await</code>. Tokio cancels the task by dropping the future. As a result, <code>"Finished"</code> is never printed, the future is never polled again, and all resources owned by the future are cleaned up automatically.</p>
+<h3 id="task-scheduling"><a class="header" href="#task-scheduling">Task Scheduling</a></h3>
+<p>Unlike operating system threads, which are preemptively scheduled by the operating system, asynchronous tasks are cooperatively scheduled. A task continues executing until it voluntarily yields control, usually by reaching an <code>.await</code> whose underlying future cannot make immediate progress. At that point, the future returns <code>Poll::Pending</code>, allowing the executor to schedule other runnable tasks.</p>
+<p>This differs fundamentally from preemptive scheduling. An operating system can interrupt a running thread at almost any point and switch execution to another thread, even if the thread is performing a long-running computation. An executor, however, cannot interrupt a running task. Once a task begins executing, it continues running until it either completes or yields by returning from <code>poll()</code>. Ordinary synchronous code inside an async function therefore runs uninterrupted.</p>
+<p>Consider the following task:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>async fn work() {
+    heavy_computation();      // Runs uninterrupted.
+    read_socket().await;      // May suspend here.
+    process_data();           // Runs uninterrupted.
+}
+<span class="boring">}</span></code></pre>
+<p>The executor cannot schedule another task while <code>heavy_computation()</code> or <code>process_data()</code> are executing. Only when <code>read_socket().await</code> suspends does the executor regain control and become free to poll other tasks.</p>
+<p>Because of this, asynchronous tasks should avoid performing long-running CPU-bound work without yielding. Such computations can <em>monopolize</em> the executor, delaying other tasks and reducing the responsiveness of the application. Async programming is therefore best suited to workloads that spend much of their time waiting for external events, while CPU-intensive work is typically delegated to dedicated threads or thread pools.</p>
+<p><em>Many asynchronous runtimes also take advantage of parallelism by executing tasks on multiple operating system threads. However, asynchronous programming is primarily about improving concurrency rather than accelerating CPU-bound work. Its greatest benefits are seen in I/O-bound applications that spend much of their time waiting for external events.</em></p>
+<h2 id="features-the-standard-library-provides"><a class="header" href="#features-the-standard-library-provides">Features the Standard Library Provides</a></h2>
+<p>Rust’s standard library, together with compiler support, defines the core abstractions required for asynchronous programming.</p>
+<p>These include:</p>
+<ul>
+<li>The <code>Future</code> trait</li>
+<li>The <code>Poll</code> enum</li>
+<li>The <code>Context</code> type</li>
+<li>The <code>Waker</code> type</li>
+<li>The <code>Pin</code> API, which allows futures to be safely polled without being moved</li>
+<li>Compiler support for <code>async</code>/<code>await</code></li>
+</ul>
+<h2 id="features-the-standard-library-doesnt-provide"><a class="header" href="#features-the-standard-library-doesnt-provide">Features the Standard Library Doesn’t Provide</a></h2>
+<p>While the standard library defines <em>what</em> a future is, it does not provide anything that actually executes asynchronous code.</p>
+<p>In particular, the standard library does not include:</p>
+<ul>
+<li>an Executor</li>
+<li>an Event Loop</li>
+<li>Timers</li>
+<li>Asynchronous File I/O</li>
+<li>Asynchronous Networking</li>
+<li>Task Scheduling</li>
+<li>Spawning APIs</li>
+</ul>
+<p>For example, this program compiles:</p>
+<pre class="playground"><code class="language-rust">async fn hello() {
+  println!("Hello!");
+}
+
+fn main() {
+  let future = hello();
+  println!("Future created!");
+}</code></pre>
+<p>Its output is:
+<em><code>Future created!</code></em>.</p>
+<p><em><code>Hello!</code></em> is never printed. The future is merely constructed; it is never polled.
+To actually execute it, an executor, like the one provided by the <code>tokio</code> crate, is required.</p>
+<pre class="playground"><code class="language-rust">#[tokio::main]
+async fn main() {
+  // The executor polls the future until it completes.
+  hello().await;
+}</code></pre>
+<p><strong><em>This separation is intentional</em></strong>. The Rust standard library provides the language primitives for asynchronous programming, while asynchronous runtimes such as <strong>Tokio</strong>, <strong><code>async-std</code></strong>, and <strong><code>smol</code></strong> provide the machinery that drives futures, schedules tasks, and interfaces with the operating system. This design gives the programmer freedom and allows multiple runtimes to coexist without requiring the language itself to choose a single asynchronous implementation.</p>
+<h2 id="runtime"><a class="header" href="#runtime">Runtime</a></h2>
+<p>A runtime is the infrastructure responsible for driving asynchronous programs. It provides the machinery required to execute futures, schedule and execute tasks, interact with the operating system’s event queue, and wake suspended tasks when they are able to make progress.</p>
+<p>The Rust standard library intentionally does not include a runtime. Instead, runtimes are provided by external libraries such as <em>Tokio</em>, <em><code>async-std</code></em>, and <em><code>smol</code></em>. This allows different runtimes to optimize for different workloads while sharing the same language-level async primitives.</p>
+<p>Although implementations differ, most asynchronous runtimes contain two major components; an Executor, which schedules and polls futures, and a Reactor, which interfaces with the operating system’s event notification mechanisms.
+Together, these components allow asynchronous tasks to execute efficiently while using only a small number of operating system threads</p>
+<h3 id="executor"><a class="header" href="#executor">Executor</a></h3>
+<p>The executor is the part of the runtime responsible for executing asynchronous tasks.</p>
+<p>Recall that creating a future does not execute it. A future only makes progress when its <code>poll()</code> method is called. The executor repeatedly polls runnable tasks until their futures eventually return <code>Poll::Ready</code>.</p>
+<p>If polling a future returns <code>Poll::Pending</code>, the executor stops polling it and moves on to other runnable tasks. The suspended task will remain idle until something notifies the executor that it may be able to make progress again.</p>
+<p>Notice what the executor <strong>doesn’t</strong> do. It does not wait for network packets, timers, or file I/O to complete. Its only job is to execute Rust code by polling futures.</p>
+<h3 id="reactor"><a class="header" href="#reactor">Reactor</a></h3>
+<p>While the executor runs Rust code, the reactor waits for external events.</p>
+<p>Suppose a future tries to read from a socket:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>async fn download() -&gt; String {
+    socket.read().await
+}
+<span class="boring">}</span></code></pre>
+<p>If no data is currently available, the future cannot continue executing. Instead of blocking the thread, it asks the reactor to monitor the socket.</p>
+<p>The reactor registers interest in the event with the operating system using facilities such as <code>epoll</code>, <code>kqueue</code>, or IOCP. It then waits for the operating system to report that the socket has become readable.</p>
+<p>The reactor never executes Rust code itself. Its job is simply to detect when external events occur.</p>
+<h3 id="wakers"><a class="header" href="#wakers">Wakers</a></h3>
+<p>Once the reactor learns that an event has occurred, it must somehow notify the executor that the corresponding task should be polled again.</p>
+<p>This is the purpose of a <code>Waker</code>.</p>
+<p>Whenever a future returns <code>Poll::Pending</code>, it receives a <code>Waker</code> through its <code>Context</code>.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>fn poll(
+    self: Pin&lt;&amp;mut Self&gt;,
+    cx: &amp;mut Context&lt;'_&gt;,
+) -&gt; Poll&lt;Self::Output&gt;
+<span class="boring">}</span></code></pre>
+<p>Before returning <code>Poll::Pending</code>, the future stores or registers this Waker with whatever asynchronous resource it is waiting on.</p>
+<p>Later, when that resource becomes ready; for example, when the reactor learns that a socket has become readable, it calls <code>waker.wake()</code>.</p>
+<p>Calling <code>wake()</code> does not execute the future immediately. It simply tells the executor that the associated task should be placed back into its runnable queue. The executor will eventually poll it again, allowing execution to resume where it previously suspended.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../13.concurrency/concurrency.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../15.patterns/patterns.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../13.concurrency/concurrency.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../15.patterns/patterns.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
